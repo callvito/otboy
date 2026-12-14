@@ -1,0 +1,17 @@
+[package]
+name = "otboy"
+version = "1.0.0"
+edition = "2021"
+description = "Отбой — минималистичный таймер выключения компьютера для Windows"
+license = "MIT"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+eframe = { version = "=0.31.1", default-features = false, features = ["accesskit", "default_fonts", "glow"] }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = true
+codegen-units = 1
+panic = "abort"
